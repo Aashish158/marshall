@@ -9,8 +9,10 @@ Before commercial launch, replace the temporary editorial photographs below with
 | Local File | Purpose | Notes |
 | --- | --- | --- |
 | `public/assets/brand/marshall-logo.png` | Official logo (Preloader, Header, Footer) | Cropped transparently (`752×432`) from `marshall logo.png` without altering typography or emblem. |
-| `public/assets/video/hero.mp4` | Hero background video (`1920×1080`, 24fps, 8s) | Fast-start silent H.264 stream optimized from `Hero Video 1.mp4`. |
-| `public/assets/video/hero-poster.jpg` | Hero video poster/fallback (`1920×1080`) | Extracted frame at `00:02.6` of `Hero Video 1.mp4`. |
+| `public/assets/video/hero.mp4` | Hero background video (`1920×1080`, 24fps, 49.25s) | Fast-start silent H.264 stream encoded from `public/assets/video/marshal 4.mov`. |
+| `public/assets/video/hero-poster.jpg` | Hero video poster/fallback (`1920×1080`) | Extracted frame at `00:05.5` of `public/assets/video/marshal 4.mov`. |
+| `public/assets/model/1.png`, `2.png`, `3.png` | Original studio model poses (untouched) | `1600×900` / `2720×1530` RGB originals in cream tailoring. |
+| `public/assets/model/processed/pose-01.png`, `02.png`, `03.png` | Bridal Wardrobe stage model cutouts (`600×900`) | Normalized 2:3 portrait transparent RGBA PNGs for seamless crossfade over `#F8F4ED`. |
 
 ---
 

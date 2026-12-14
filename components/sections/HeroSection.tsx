@@ -78,7 +78,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="Marshall Marsala Bridal Campaign"
-      className="relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-[#3D1020]"
+      className="relative h-[100svh] min-h-[580px] sm:min-h-[640px] w-full overflow-hidden bg-[#3D1020]"
     >
       {/* Official Hero Campaign Background Video */}
       <video
@@ -90,7 +90,7 @@ export function HeroSection() {
         loop
         playsInline
         preload="metadata"
-        className="absolute inset-0 h-full w-full object-cover object-[50%_22%] md:object-[50%_20%]"
+        className="absolute inset-0 h-full w-full object-cover object-[56%_20%] sm:object-[53%_20%] lg:object-center"
       />
 
       {/* Precision Scrims for Header & Headline Legibility without darkening the footage */}

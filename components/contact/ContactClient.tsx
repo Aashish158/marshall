@@ -8,6 +8,13 @@ import { useAtelier } from "@/lib/context/AtelierContext";
 import { BRIDAL_LOOKS, getLookBySlug } from "@/lib/data/looks";
 import { buildEnquiryRecord, type CoutureEnquiryRecord } from "@/lib/enquiries";
 import { INSTAGRAM_PROFILE_URL } from "@/lib/data/social";
+import {
+  OUTFIT_COLOURS,
+  SKIN_TONES,
+  WARDROBE_COLLECTIONS,
+  WARDROBE_STORAGE_KEY,
+  type BridalWardrobeState,
+} from "@/lib/data/wardrobe";
 
 export function ContactClient() {
   const searchParams = useSearchParams();
@@ -15,6 +22,7 @@ export function ContactClient() {
 
   const lookParam = searchParams.get("look");
   const fromBag = searchParams.get("from") === "bag";
+  const fromWardrobe = searchParams.get("from") === "wardrobe";
 
   const preselectedSlugs = useMemo(() => {
     const set = new Set<string>();
@@ -37,6 +45,7 @@ export function ContactClient() {
   const [selectedLookSlugs, setSelectedLookSlugs] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [wardrobeSummary, setWardrobeSummary] = useState<string | null>(null);
   const [submittedRecord, setSubmittedRecord] =
     useState<CoutureEnquiryRecord | null>(null);
 
@@ -45,6 +54,34 @@ export function ContactClient() {
       setSelectedLookSlugs(preselectedSlugs);
     }
   }, [preselectedSlugs]);
+
+  useEffect(() => {
+    if (!fromWardrobe) return;
+    try {
+      const raw = localStorage.getItem(WARDROBE_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as BridalWardrobeState;
+      const col =
+        WARDROBE_COLLECTIONS.find((c) => c.id === saved.selectedCollection)
+          ?.name ?? saved.selectedCollection;
+      const tone =
+        SKIN_TONES.find((t) => t.id === saved.selectedSkinTone)?.name ??
+        saved.selectedSkinTone;
+      const colour =
+        OUTFIT_COLOURS.find((o) => o.id === saved.selectedOutfitColour)?.name ??
+        saved.selectedOutfitColour;
+
+      const summary = `Collection: ${col} | Colour: ${colour} | Skin Tone: ${tone} | Lehenga: ${saved.lehengaStyle} | Dupatta: ${saved.dupattaStyle} | Jewellery: ${saved.jewellery} | Sleeves: ${saved.sleeveDesign} | Embroidery: ${saved.embroidery}`;
+      setWardrobeSummary(summary);
+      setMessage((prev) =>
+        prev.trim()
+          ? prev
+          : `Bridal Wardrobe Preferences:\n${summary}`
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [fromWardrobe]);
 
   const toggleReferencedLook = (slug: string) => {
     setSelectedLookSlugs((prev) =>
@@ -233,6 +270,17 @@ export function ContactClient() {
                     Please share your ceremony timeline and any preferred silhouettes.
                   </p>
                 </div>
+
+                {wardrobeSummary && (
+                  <div className="border border-[#C6A56B]/50 bg-[#F8F4ED] p-4">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#641C32]">
+                      Personalised Bridal Wardrobe Brief Attached
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#242020]/80">
+                      {wardrobeSummary}
+                    </p>
+                  </div>
+                )}
 
                 {error && (
                   <div

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { AtelierProvider } from "@/lib/context/AtelierContext";
+import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import { Preloader } from "@/components/animations/Preloader";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { GlobalDrawers } from "@/components/navigation/GlobalDrawers";
@@ -60,6 +61,7 @@ export default function RootLayout({
     <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
       <body className="min-h-screen bg-[#F8F4ED] text-[#242020] antialiased flex flex-col">
         <AtelierProvider>
+          <SmoothScroll />
           <Preloader />
           <SiteHeader />
           <GlobalDrawers />
