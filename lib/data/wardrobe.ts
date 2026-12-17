@@ -1,3 +1,17 @@
+export type BridalSilhouette = "lehenga" | "gown" | "saree";
+
+export type AccessoryKey =
+  | "dupatta"
+  | "veil"
+  | "necklace"
+  | "earrings"
+  | "bangles"
+  | "maangTikka"
+  | "waistBelt"
+  | "shoes";
+
+export type AccessorySelection = Record<AccessoryKey, boolean>;
+
 export interface WardrobeCollection {
   id: string;
   code: string;
@@ -5,12 +19,19 @@ export interface WardrobeCollection {
   subtitle: string;
   description: string;
   colour: string;
+  /** Catalog look used for cart/enquiry items. */
+  lookSlug: string;
+  priceNpr: number;
+  fabric: string;
   accentHex: string;
   secondaryHex: string;
-  /**
-   * Optional real product image path. Keep `null` until confirmed
-   * Marshall Marsala bridal garment photography is supplied.
-   */
+  /** The garment structure mirrored by the 3D fit-check model. */
+  silhouette: BridalSilhouette;
+  /** Wardrobe state applied when this collection is selected. */
+  defaultColourId: string;
+  defaultLehengaStyle: string;
+  defaultDupattaStyle: string;
+  defaultEmbroidery: string;
   image: string | null;
   available: boolean;
   /**
@@ -25,6 +46,8 @@ export interface ModelPose {
   label: string;
   image: string;
   alt: string;
+  /** Camera azimuth in degrees used by the 3D fit-check model. */
+  angle: number;
 }
 
 export interface SkinToneOption {
@@ -38,6 +61,22 @@ export interface OutfitColourOption {
   name: string;
   hex: string;
   isLight?: boolean;
+}
+
+export interface FitProfile {
+  size: string;
+  heightCm: number;
+  bustCm: number;
+  waistCm: number;
+  hipCm: number;
+}
+
+export interface FitSizeOption {
+  id: string;
+  label: string;
+  bustCm: number;
+  waistCm: number;
+  hipCm: number;
 }
 
 export type CustomizationKey =
@@ -57,8 +96,11 @@ export interface CustomizationCategory {
 export interface BridalWardrobeState {
   selectedCollection: string;
   selectedPose: string;
+  viewAngle: number;
   selectedSkinTone: string;
   selectedOutfitColour: string;
+  fitProfile: FitProfile;
+  accessories: AccessorySelection;
   lehengaStyle: string;
   dupattaStyle: string;
   jewellery: string;
@@ -71,6 +113,33 @@ export interface BridalWardrobeState {
 
 export const WARDROBE_STORAGE_KEY = "mm_bridal_wardrobe";
 
+export const FIT_SIZES: FitSizeOption[] = [
+  { id: "xs", label: "XS", bustCm: 80, waistCm: 62, hipCm: 88 },
+  { id: "s", label: "S", bustCm: 84, waistCm: 66, hipCm: 92 },
+  { id: "m", label: "M", bustCm: 88, waistCm: 70, hipCm: 96 },
+  { id: "l", label: "L", bustCm: 94, waistCm: 76, hipCm: 102 },
+  { id: "xl", label: "XL", bustCm: 100, waistCm: 82, hipCm: 108 },
+];
+
+export const DEFAULT_FIT_PROFILE: FitProfile = {
+  size: "m",
+  heightCm: 165,
+  bustCm: 88,
+  waistCm: 70,
+  hipCm: 96,
+};
+
+export const DEFAULT_ACCESSORIES: AccessorySelection = {
+  dupatta: true,
+  veil: false,
+  necklace: true,
+  earrings: true,
+  bangles: true,
+  maangTikka: true,
+  waistBelt: true,
+  shoes: true,
+};
+
 export const WARDROBE_COLLECTIONS: WardrobeCollection[] = [
   {
     id: "royal-heritage",
@@ -80,9 +149,17 @@ export const WARDROBE_COLLECTIONS: WardrobeCollection[] = [
     description:
       "Rich deep burgundy silk velvet conceived for grand ceremonial silhouettes and antique zardozi borders.",
     colour: "Deep Burgundy",
+    lookSlug: "royal-wine-velvet-lehenga",
+    priceNpr: 185000,
+    fabric: "Silk Velvet",
     accentHex: "#641C32",
     secondaryHex: "#C6A56B",
-    image: null,
+    silhouette: "lehenga",
+    defaultColourId: "burgundy",
+    defaultLehengaStyle: "Flared",
+    defaultDupattaStyle: "Double Dupatta",
+    defaultEmbroidery: "Zardozi",
+    image: "/assets/images/collections/bridal-lehengas.jpg",
     available: true,
   },
   {
@@ -93,9 +170,17 @@ export const WARDROBE_COLLECTIONS: WardrobeCollection[] = [
     description:
       "Luminous warm ivory paired with restrained antique-gold threadwork for serene daytime and temple vows.",
     colour: "Warm Ivory & Gold",
+    lookSlug: "ivory-rose-temple-silk-saree",
+    priceNpr: 145000,
+    fabric: "Satin",
     accentHex: "#E9DFD2",
     secondaryHex: "#C6A56B",
-    image: null,
+    silhouette: "gown",
+    defaultColourId: "ivory",
+    defaultLehengaStyle: "A-Line",
+    defaultDupattaStyle: "Single Dupatta",
+    defaultEmbroidery: "Resham",
+    image: "/assets/images/collections/bridal-ensembles.jpg",
     available: true,
   },
   {
@@ -106,9 +191,17 @@ export const WARDROBE_COLLECTIONS: WardrobeCollection[] = [
     description:
       "Soft champagne tissue and handwoven organza layered with fine tonal resham and subtle metallic highlights.",
     colour: "Champagne Gold",
+    lookSlug: "champagne-organza-zari-saree",
+    priceNpr: 162000,
+    fabric: "Silk Organza",
     accentHex: "#E4D2A8",
     secondaryHex: "#641C32",
-    image: null,
+    silhouette: "lehenga",
+    defaultColourId: "light-gold",
+    defaultLehengaStyle: "Panelled",
+    defaultDupattaStyle: "Classic Draping",
+    defaultEmbroidery: "Zari Work",
+    image: "/assets/images/looks/look-01.jpg",
     available: true,
   },
   {
@@ -119,9 +212,17 @@ export const WARDROBE_COLLECTIONS: WardrobeCollection[] = [
     description:
       "Velvety dark wine tones with intricate floral jaal embroidery tailored for candlelit evening celebrations.",
     colour: "Dark Wine",
+    lookSlug: "plum-silk-brocade-saree",
+    priceNpr: 178000,
+    fabric: "Velvet",
     accentHex: "#3D1020",
     secondaryHex: "#B98287",
-    image: null,
+    silhouette: "lehenga",
+    defaultColourId: "wine",
+    defaultLehengaStyle: "Mermaid",
+    defaultDupattaStyle: "Veil Drape",
+    defaultEmbroidery: "Resham",
+    image: "/assets/images/looks/look-03.jpg",
     available: true,
   },
   {
@@ -132,9 +233,17 @@ export const WARDROBE_COLLECTIONS: WardrobeCollection[] = [
     description:
       "Sculpted heirloom gold brocade and fine dabka detailing designed for timeless ceremonial presence.",
     colour: "Antique Gold",
+    lookSlug: "crimson-gold-tissue-drape",
+    priceNpr: 210000,
+    fabric: "Handwoven Brocade",
     accentHex: "#C6A56B",
     secondaryHex: "#3D1020",
-    image: null,
+    silhouette: "lehenga",
+    defaultColourId: "gold",
+    defaultLehengaStyle: "Flared",
+    defaultDupattaStyle: "Double Dupatta",
+    defaultEmbroidery: "Zardozi",
+    image: "/assets/images/collections/designer-sarees.jpg",
     available: true,
   },
   {
@@ -145,9 +254,17 @@ export const WARDROBE_COLLECTIONS: WardrobeCollection[] = [
     description:
       "Delicate muted rose organza softened with pearl accents and dimensional botanical embroidery.",
     colour: "Muted Rose",
+    lookSlug: "garnet-kundan-organza-look",
+    priceNpr: 128000,
+    fabric: "Georgette",
     accentHex: "#B98287",
     secondaryHex: "#E4D2A8",
-    image: null,
+    silhouette: "saree",
+    defaultColourId: "rose",
+    defaultLehengaStyle: "A-Line",
+    defaultDupattaStyle: "Classic Draping",
+    defaultEmbroidery: "Pearl Work",
+    image: "/assets/images/looks/look-05.jpg",
     available: true,
   },
 ];
@@ -155,21 +272,31 @@ export const WARDROBE_COLLECTIONS: WardrobeCollection[] = [
 export const MODEL_POSES: ModelPose[] = [
   {
     id: "pose-01",
-    label: "Pose 01",
+    label: "Front",
     image: "/assets/model/processed/pose-01.png",
-    alt: "Marshall Marsala atelier model standing in neutral cream tailoring — Pose 01",
+    alt: "Marshall Marsala bridal model, front view",
+    angle: 0,
   },
   {
     id: "pose-02",
-    label: "Pose 02",
+    label: "Right Side",
     image: "/assets/model/processed/pose-02.png",
-    alt: "Marshall Marsala atelier model walking softly forward in neutral cream tailoring — Pose 02",
+    alt: "Marshall Marsala bridal model, right-side view",
+    angle: 90,
   },
   {
     id: "pose-03",
-    label: "Pose 03",
+    label: "Back",
     image: "/assets/model/processed/pose-03.png",
-    alt: "Marshall Marsala atelier model with hand poised at lapel in neutral cream tailoring — Pose 03",
+    alt: "Marshall Marsala bridal model, back view",
+    angle: 180,
+  },
+  {
+    id: "pose-04",
+    label: "Left Side",
+    image: "/assets/model/processed/pose-02.png",
+    alt: "Marshall Marsala bridal model, left-side view",
+    angle: 270,
   },
 ];
 
@@ -237,8 +364,11 @@ export const CUSTOMIZATION_CATEGORIES: CustomizationCategory[] = [
 export const DEFAULT_WARDROBE_STATE: BridalWardrobeState = {
   selectedCollection: "royal-heritage",
   selectedPose: "pose-01",
+  viewAngle: 0,
   selectedSkinTone: "golden-wheat",
   selectedOutfitColour: "burgundy",
+  fitProfile: DEFAULT_FIT_PROFILE,
+  accessories: DEFAULT_ACCESSORIES,
   lehengaStyle: "Flared",
   dupattaStyle: "Double Dupatta",
   jewellery: "Traditional Gold",

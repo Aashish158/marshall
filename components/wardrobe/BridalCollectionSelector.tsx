@@ -118,7 +118,7 @@ export function BridalCollectionSelector({
                 transitionDuration: dragOffset !== 0 ? "0ms" : "500ms",
               }}
             >
-              {collections.map((item) => {
+              {collections.map((item, idx) => {
                 const isSelected = item.id === selectedCollectionId;
                 return (
                   <div
@@ -132,6 +132,7 @@ export function BridalCollectionSelector({
                           src={item.image}
                           alt={`${item.name} — ${item.subtitle}`}
                           fill
+                          loading={idx === 0 ? "eager" : undefined}
                           sizes="(max-width: 1024px) 100vw, 24vw"
                           className="object-cover object-top"
                         />
@@ -300,6 +301,14 @@ export function BridalCollectionSelector({
             <p className="mt-2.5 text-xs leading-relaxed text-[#242020]/75 font-light">
               {current.description}
             </p>
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#E9DFD2] pt-3">
+              <span className="text-[10px] uppercase tracking-[0.16em] text-[#A58A8D]">
+                {current.fabric} · {current.colour}
+              </span>
+              <span className="font-editorial text-lg font-light text-[#641C32]">
+                NPR {current.priceNpr.toLocaleString("en-NP")}
+              </span>
+            </div>
           </div>
         </div>
       </div>

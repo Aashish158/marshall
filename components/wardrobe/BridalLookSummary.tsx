@@ -2,12 +2,13 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Heart } from "lucide-react";
-import type {
-  BridalWardrobeState,
-  OutfitColourOption,
-  SkinToneOption,
-  WardrobeCollection,
+import { ArrowRight, Check, Heart, ShoppingBag } from "lucide-react";
+import {
+  FIT_SIZES,
+  type BridalWardrobeState,
+  type OutfitColourOption,
+  type SkinToneOption,
+  type WardrobeCollection,
 } from "@/lib/data/wardrobe";
 
 interface BridalLookSummaryProps {
@@ -15,6 +16,8 @@ interface BridalLookSummaryProps {
   collection: WardrobeCollection;
   skinTone: SkinToneOption;
   outfitColour: OutfitColourOption;
+  onAddToBag: () => void;
+  onBuyNow: () => void;
   onToggleFavourite: () => void;
   onSaveLook: () => void;
   onProceedToConsultation: () => void;
@@ -25,6 +28,8 @@ export function BridalLookSummary({
   collection,
   skinTone,
   outfitColour,
+  onAddToBag,
+  onBuyNow,
   onToggleFavourite,
   onSaveLook,
   onProceedToConsultation,
@@ -33,6 +38,14 @@ export function BridalLookSummary({
     { label: "Collection", value: collection.name },
     { label: "Outfit Colour", value: outfitColour.name },
     { label: "Skin Tone", value: skinTone.name },
+    {
+      label: "Fit",
+      value: `${
+        FIT_SIZES.find((size) => size.id === state.fitProfile.size)?.label ??
+        "Custom"
+      } · ${state.fitProfile.heightCm} cm`,
+    },
+    { label: "View", value: `${Math.round(state.viewAngle)}°` },
     { label: "Lehenga", value: state.lehengaStyle },
     { label: "Dupatta", value: state.dupattaStyle },
     { label: "Jewellery", value: state.jewellery },
@@ -75,8 +88,17 @@ export function BridalLookSummary({
         </button>
       </div>
 
+      <div className="mt-4 flex items-baseline justify-between border-t border-[#E9DFD2] pt-3">
+        <span className="text-[10px] uppercase tracking-[0.16em] text-[#A58A8D]">
+          Atelier Price
+        </span>
+        <span className="font-editorial text-xl font-light text-[#3D1020]">
+          NPR {collection.priceNpr.toLocaleString("en-NP")}
+        </span>
+      </div>
+
       {/* Clean Preference Summary */}
-      <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 border-y border-[#E9DFD2] py-4 text-xs">
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 border-y border-[#E9DFD2] py-4 text-xs">
         {summaryRows.map((row) => (
           <div key={row.label} className="min-w-0">
             <dt className="text-[10px] uppercase tracking-[0.16em] text-[#A58A8D]">
@@ -89,6 +111,24 @@ export function BridalLookSummary({
 
       {/* Primary & Secondary Actions */}
       <div className="mt-5 space-y-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={onAddToBag}
+            className="flex items-center justify-center gap-2 border border-[#3D1020] bg-transparent px-3 py-3.5 text-[10px] font-sans uppercase tracking-[0.16em] text-[#3D1020] transition-colors hover:bg-[#3D1020] hover:text-[#F8F4ED] cursor-pointer"
+          >
+            <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
+            Add to Bag
+          </button>
+          <button
+            type="button"
+            onClick={onBuyNow}
+            className="bg-[#641C32] px-3 py-3.5 text-[10px] font-sans uppercase tracking-[0.16em] text-[#F8F4ED] transition-colors hover:bg-[#3D1020] cursor-pointer"
+          >
+            Buy Now
+          </button>
+        </div>
+
         <button
           type="button"
           onClick={onSaveLook}

@@ -17,8 +17,9 @@ export function BridalWardrobeHeader() {
             <em className="italic font-normal">your story.</em>
           </h2>
           <p className="max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#242020]/70">
-            Curate your preferred bridal collection, colour palette, and
-            atelier finishes before your private Kathmandu fitting.
+            Rotate the model through 360°, set your measurements, and watch the
+            bridal silhouette and colour adapt to you before your private
+            Kathmandu fitting.
           </p>
         </div>
         <div className="mt-6 h-px w-12 bg-[#C6A56B]" />

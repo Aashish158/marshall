@@ -6,19 +6,27 @@ import {
   OUTFIT_COLOURS,
   SKIN_TONES,
   WARDROBE_COLLECTIONS,
+  type AccessoryKey,
   type BridalWardrobeState,
   type CustomizationKey,
+  type FitProfile,
 } from "@/lib/data/wardrobe";
 import { SkinToneSelector } from "./SkinToneSelector";
+import { FitProfileSelector } from "./FitProfileSelector";
 import { OutfitColourSelector } from "./OutfitColourSelector";
+import { AccessorySelector } from "./AccessorySelector";
 import { AdditionalCustomization } from "./AdditionalCustomization";
 import { BridalLookSummary } from "./BridalLookSummary";
 
 interface BridalPersonalizationPanelProps {
   state: BridalWardrobeState;
   onSelectSkinTone: (id: string) => void;
+  onSelectFitProfile: (fitProfile: FitProfile) => void;
   onSelectOutfitColour: (id: string) => void;
   onChangeCustomization: (key: CustomizationKey, value: string) => void;
+  onToggleAccessory: (key: AccessoryKey, enabled: boolean) => void;
+  onAddToBag: () => void;
+  onBuyNow: () => void;
   onToggleFavourite: () => void;
   onSaveLook: () => void;
   onProceedToConsultation: () => void;
@@ -27,8 +35,12 @@ interface BridalPersonalizationPanelProps {
 export function BridalPersonalizationPanel({
   state,
   onSelectSkinTone,
+  onSelectFitProfile,
   onSelectOutfitColour,
   onChangeCustomization,
+  onToggleAccessory,
+  onAddToBag,
+  onBuyNow,
   onToggleFavourite,
   onSaveLook,
   onProceedToConsultation,
@@ -55,6 +67,11 @@ export function BridalPersonalizationPanel({
           onSelectSkinTone={onSelectSkinTone}
         />
 
+        <FitProfileSelector
+          fitProfile={state.fitProfile}
+          onChange={onSelectFitProfile}
+        />
+
         <OutfitColourSelector
           colours={OUTFIT_COLOURS}
           selectedColourId={state.selectedOutfitColour}
@@ -66,6 +83,11 @@ export function BridalPersonalizationPanel({
           state={state}
           onChangeOption={onChangeCustomization}
         />
+
+        <AccessorySelector
+          selection={state.accessories}
+          onChange={onToggleAccessory}
+        />
       </div>
 
       <BridalLookSummary
@@ -73,6 +95,8 @@ export function BridalPersonalizationPanel({
         collection={collection}
         skinTone={skinTone}
         outfitColour={outfitColour}
+        onAddToBag={onAddToBag}
+        onBuyNow={onBuyNow}
         onToggleFavourite={onToggleFavourite}
         onSaveLook={onSaveLook}
         onProceedToConsultation={onProceedToConsultation}

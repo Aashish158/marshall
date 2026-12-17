@@ -53,7 +53,7 @@ export function AdditionalCustomization({
     <div ref={containerRef} className="py-6 border-b border-[#E9DFD2]">
       <div className="flex items-baseline justify-between gap-2">
         <h4 className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#3D1020]">
-          C. Additional Customization
+          D. Additional Customization
         </h4>
         <span className="text-[10px] uppercase tracking-[0.14em] text-[#A58A8D]">
           Select to Refine

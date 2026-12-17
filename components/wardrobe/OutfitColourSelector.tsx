@@ -22,7 +22,7 @@ export function OutfitColourSelector({
     <div className="py-6 border-b border-[#E9DFD2]">
       <div className="flex items-baseline justify-between gap-2">
         <h4 className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#3D1020]">
-          B. Outfit Colour Selection
+          C. Outfit Colour Selection
         </h4>
         <span className="text-[11px] text-[#A58A8D]">
           {activeColour.name} · {activeColour.hex}

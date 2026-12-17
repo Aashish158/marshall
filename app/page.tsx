@@ -1,7 +1,6 @@
 import React from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { BridalWardrobeSection } from "@/components/sections/BridalWardrobeSection";
-import { ModelShowroomSection } from "@/components/sections/ModelShowroomSection";
 import { BrandIntroSection } from "@/components/sections/BrandIntroSection";
 import { CollectionSection } from "@/components/sections/CollectionSection";
 import { FeaturedLooksSection } from "@/components/sections/FeaturedLooksSection";
@@ -14,7 +13,6 @@ export default function HomePage() {
     <>
       <HeroSection />
       <BridalWardrobeSection />
-      <ModelShowroomSection />
       <BrandIntroSection />
       <CollectionSection />
       <FeaturedLooksSection />

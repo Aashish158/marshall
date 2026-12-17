@@ -13,10 +13,12 @@ function LookPlate({
   look,
   aspectClass,
   sizes,
+  loading,
 }: {
   look: BridalLook;
   aspectClass: string;
   sizes: string;
+  loading?: "eager" | "lazy";
 }) {
   const { isLookSaved, toggleSavedLook } = useAtelier();
   const saved = isLookSaved(look.slug);
@@ -31,6 +33,7 @@ function LookPlate({
                 src={look.images[0]}
                 alt={look.imageAlts[0]}
                 fill
+                loading={loading}
                 sizes={sizes}
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
@@ -127,6 +130,7 @@ export function FeaturedLooksSection() {
                 look={look1}
                 aspectClass="aspect-[4/5]"
                 sizes="(max-width: 1024px) 100vw, 48vw"
+                loading="eager"
               />
             </div>
           )}
@@ -136,6 +140,7 @@ export function FeaturedLooksSection() {
                 look={look2}
                 aspectClass="aspect-[4/5]"
                 sizes="(max-width: 1024px) 100vw, 40vw"
+                loading="eager"
               />
             </div>
           )}

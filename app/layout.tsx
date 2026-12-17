@@ -59,7 +59,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
-      <body className="min-h-screen bg-[#F8F4ED] text-[#242020] antialiased flex flex-col">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#F8F4ED] text-[#242020] antialiased flex flex-col"
+      >
         <AtelierProvider>
           <SmoothScroll />
           <Preloader />

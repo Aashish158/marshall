@@ -58,6 +58,7 @@ export function CollectionSection() {
                         src={category.image}
                         alt={category.imageAlt}
                         fill
+                        loading={index === 0 ? "eager" : undefined}
                         sizes="(max-width: 768px) 100vw, 46vw"
                         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
